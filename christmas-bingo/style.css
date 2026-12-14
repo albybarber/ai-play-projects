@@ -1,0 +1,432 @@
+/* Christmas Bingo: the tinyprinter card, standalone. Styles copied from
+   tinyprinter's main.css (the bingo section), plus the settings sheet. */
+body {
+  --font: 'Space Grotesk', monospace;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --bingo-x: 50%; --bingo-y: 28px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font); background: var(--xmas-green); color: var(--xmas-cream); min-height: 100dvh; }
+.icon-btn {
+  background: none; border: none; cursor: pointer;
+  color: inherit; padding: 4px;
+  display: flex; align-items: center;
+}
+.fullscreen-page {
+  position: fixed; inset: 0; z-index: 300;
+  overflow: hidden;
+}
+.fullscreen-header {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 480px;
+  height: 56px; display: flex;
+  align-items: center; justify-content: space-between;
+  padding: 0 16px;
+  z-index: 10;
+}
+.fullscreen-main {
+  position: absolute; top: 56px; bottom: 0;
+  left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 480px;
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 24px 16px calc(40px + var(--safe-b));
+}
+.fullscreen-main::-webkit-scrollbar { display: none; }
+#toast {
+  position: fixed; bottom: calc(80px + var(--safe-b)); left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: #1c1c15; color: #fdf9ee;
+  font-family: var(--font); font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 10px 20px; opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none; z-index: 500; white-space: nowrap;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+#toast.err { background: #ba1a1a; }
+
+/* The theme: Christmas by default; the settings sheet can pick another (app.js sets these on body) */
+body {
+  --xmas-green: #0f3d2a;
+  --xmas-green-2: #17583b;
+  --xmas-red: #c8102e;
+  --xmas-gold: var(--xmas-gold);
+  --xmas-cream: #fff8e7;
+  --xmas-mint: var(--xmas-mint);
+  --xmas-shadow: var(--xmas-shadow);
+  --xmas-ink: #3a1d12;
+  --xmas-marked: #f4dcc0;
+}
+.bingo {
+  background: radial-gradient(ellipse at top, var(--xmas-green-2), var(--xmas-green) 70%);
+  color: var(--xmas-cream);
+}
+.bingo .fullscreen-header { background: transparent; border-bottom: none; z-index: 2; }
+.bingo .fullscreen-header .icon-btn { color: var(--xmas-cream); }
+.bingo .fullscreen-main { z-index: 1; padding-top: 4px; padding-bottom: calc(48px + var(--safe-b)); }
+.bingo-count {
+  font-weight: 700; font-size: 0.8rem; letter-spacing: 0.12em;
+  color: var(--xmas-gold);
+}
+
+/* Falling snow: each flake (in index.html) falls at its own pace, from its own place,
+   swaying side to side as it goes; far ones are small, faint and slow, a few big ones
+   turn. Falling and swaying are separate properties (translate and transform), so they
+   add up, and the phone moves the flakes without redrawing them. A negative delay starts
+   each one part-way down, so the screen is already snowing when the card opens. */
+.bingo-snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.bingo-snow i {
+  position: absolute; top: -32px; left: var(--x);
+  opacity: var(--o);
+  will-change: transform, translate;
+  animation:
+    bingo-snowfall var(--d) linear var(--w) infinite,
+    bingo-sway calc(var(--d) / 4) ease-in-out var(--w) infinite alternate;
+}
+.bingo-snow i.f {
+  width: var(--s); height: var(--s); border-radius: 50%;
+  background: radial-gradient(circle, #fff 35%, rgba(255,255,255,0.5) 60%, transparent 72%);
+}
+.bingo-snow i.near { filter: blur(0.6px); }
+.bingo-snow i.g {
+  font-style: normal; font-size: var(--s); line-height: 1; color: #fff;
+  text-shadow: 0 0 6px rgba(255,255,255,0.6);
+  animation:
+    bingo-snowfall var(--d) linear var(--w) infinite,
+    bingo-sway-turn calc(var(--d) / 3) ease-in-out var(--w) infinite alternate;
+}
+@keyframes bingo-snowfall { from { translate: 0 0; } to { translate: 0 calc(100vh + 64px); } }
+@keyframes bingo-sway {
+  from { transform: translateX(calc(-1 * var(--sw))); }
+  to { transform: translateX(var(--sw)); }
+}
+@keyframes bingo-sway-turn {
+  from { transform: translateX(calc(-1 * var(--sw))) rotate(-45deg); }
+  to { transform: translateX(var(--sw)) rotate(135deg); }
+}
+/* A soft snowdrift along the bottom */
+.bingo-snow::after {
+  content: ''; position: absolute; left: -10%; right: -10%; bottom: -14px; height: 64px;
+  background:
+    radial-gradient(ellipse 30% 55% at 12% 100%, rgba(255,255,255,0.9) 62%, transparent 64%),
+    radial-gradient(ellipse 28% 70% at 42% 100%, rgba(255,255,255,0.85) 62%, transparent 64%),
+    radial-gradient(ellipse 32% 50% at 70% 100%, rgba(255,255,255,0.9) 62%, transparent 64%),
+    radial-gradient(ellipse 26% 65% at 95% 100%, rgba(255,255,255,0.85) 62%, transparent 64%);
+  opacity: 0.85; filter: blur(1.5px);
+}
+
+.bingo-head { text-align: center; margin-bottom: 14px; }
+.bingo-lights { display: flex; justify-content: center; gap: 14px; margin-bottom: 6px; }
+.bingo-lights i {
+  width: 9px; height: 13px; border-radius: 50% 50% 45% 45%;
+  background: var(--xmas-red); box-shadow: 0 0 10px var(--xmas-red);
+  animation: bingo-twinkle 1.6s ease-in-out infinite;
+  will-change: opacity;
+}
+.bingo-lights i:nth-child(3n+2) { background: var(--xmas-gold); box-shadow: 0 0 10px var(--xmas-gold); animation-delay: 0.5s; }
+.bingo-lights i:nth-child(3n) { background: var(--xmas-mint); box-shadow: 0 0 10px var(--xmas-mint); animation-delay: 1s; }
+.bingo-lights i:nth-child(even) { translate: 0 5px; }
+@keyframes bingo-twinkle { 50% { opacity: 0.35; } }
+.bingo-title {
+  font-family: 'Mountains of Christmas', var(--font);
+  font-size: 2.6rem; line-height: 1; font-weight: 700;
+  color: var(--xmas-gold);
+  text-shadow: 0 2px 0 var(--xmas-shadow), 0 0 18px color-mix(in srgb, var(--xmas-gold) 45%, transparent);
+}
+.bingo-sub {
+  margin-top: 6px; font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.85;
+}
+
+.bingo-letters, .bingo-grid { display: grid; grid-template-columns: repeat(var(--size, 4), 1fr); gap: 6px; }
+.bingo-letters { margin-bottom: 5px; }
+.bingo-letters span {
+  text-align: center; font-weight: 900; font-size: 1.4rem;
+  color: var(--xmas-cream); background: var(--xmas-red);
+  border-radius: 6px 6px 2px 2px; padding: 2px 0;
+  box-shadow: inset 0 -3px 0 rgba(0,0,0,0.2);
+}
+.bingo-grid {
+  padding: 5px; border-radius: 10px;
+  background: repeating-linear-gradient(45deg, var(--xmas-red) 0 10px, var(--xmas-cream) 10px 20px);
+}
+.bingo-square {
+  position: relative; aspect-ratio: 1; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  padding: 5px; border: none; border-radius: 8px; cursor: pointer;
+  background: var(--xmas-cream); color: var(--xmas-ink);
+  font-family: var(--font); font-size: 0.66rem; font-weight: 700; line-height: 1.12;
+  text-align: center; overflow: hidden;
+  transition: transform 0.15s ease-out, background 0.25s ease-out, box-shadow 0.3s ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+.bingo-square:active { transform: scale(0.94); }
+.bingo-icon { font-size: 1.35rem; line-height: 1; }
+.bingo-text { overflow-wrap: break-word; }
+.bingo-square.marked { background: var(--xmas-marked); }
+.bingo-square.marked .bingo-text, .bingo-square.marked .bingo-icon { opacity: 0.45; }
+/* The stamp is always there, hidden until its square is marked: a transition, so only
+   a square whose stamp changes moves */
+.bingo-stamp {
+  position: absolute; inset: 12%;
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--xmas-red) 82%, transparent) 55%, color-mix(in srgb, var(--xmas-red) 55%, transparent) 70%, transparent 72%);
+  opacity: 0; transform: rotate(-35deg) scale(1.5);
+  transition: opacity 0.16s ease-out, transform 0.32s cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+.bingo-square.marked .bingo-stamp { opacity: 1; transform: rotate(-12deg) scale(1); }
+.bingo-text, .bingo-icon { transition: opacity 0.2s ease-out; }
+.bingo-stamp::after {
+  content: '✓'; position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--xmas-cream); font-size: 2.2rem; font-weight: 900;
+}
+.bingo-square.won { box-shadow: 0 0 0 2px var(--xmas-gold), 0 0 12px var(--xmas-gold); }
+
+.bingo-note { text-align: center; padding: 32px 0; font-size: 0.8rem; opacity: 0.85; }
+.bingo-note[hidden] { display: none; }
+.bingo-grid:empty { display: none; }
+.bingo-tally {
+  margin-top: 16px; text-align: center;
+  font-family: 'Mountains of Christmas', var(--font);
+  font-size: 1.9rem; color: var(--xmas-gold);
+}
+.bingo-tally[hidden] { display: none; }
+.bingo-rules { margin-top: 16px; text-align: center; font-size: 0.72rem; opacity: 0.8; line-height: 1.4; }
+.bingo-new {
+  display: block; margin: 16px auto 0; padding: 10px 18px;
+  font-family: var(--font); font-weight: 700; font-size: 0.75rem; letter-spacing: 0.12em;
+  color: var(--xmas-cream); background: transparent;
+  border: 2px solid var(--xmas-cream); border-radius: 999px; cursor: pointer;
+}
+.bingo-new.armed { background: var(--xmas-red); border-color: var(--xmas-red); }
+.bingo-shh { margin-top: 20px; text-align: center; font-size: 0.65rem; opacity: 0.55; }
+
+/* The celebration: BINGO! with confetti, then gone */
+.bingo-burst {
+  position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; visibility: hidden;
+}
+.bingo-burst.show { visibility: visible; animation: bingo-burst 2.6s ease-out forwards; }
+.bingo-burst span {
+  font-family: 'Mountains of Christmas', var(--font);
+  font-size: 4.5rem; font-weight: 700; color: var(--xmas-gold);
+  text-shadow: 0 4px 0 var(--xmas-red), 0 0 30px color-mix(in srgb, var(--xmas-gold) 80%, transparent);
+  transform: rotate(-6deg);
+}
+.bingo-burst.show span { animation: bingo-pop 0.5s cubic-bezier(0.2,1.6,0.4,1); }
+@keyframes bingo-burst { 0%, 75% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes bingo-pop { from { transform: rotate(-6deg) scale(0.2); } }
+.bingo-confetti { position: absolute; inset: 0; overflow: hidden; }
+.bingo-confetti i {
+  position: absolute; top: -20px; width: 9px; height: 14px; border-radius: 2px;
+  background: var(--xmas-red);
+}
+.bingo-burst.show .bingo-confetti i { animation: bingo-fall 2.4s ease-in forwards; }
+.bingo-confetti i:nth-child(3n+1) { background: var(--xmas-gold); }
+.bingo-confetti i:nth-child(3n+2) { background: var(--xmas-mint); }
+.bingo-confetti i:nth-child(4n) { background: var(--xmas-cream); border-radius: 50%; width: 10px; height: 10px; }
+.bingo-confetti i:nth-child(1)  { left: 4%;  animation-delay: 0s; }
+.bingo-confetti i:nth-child(2)  { left: 11%; animation-delay: 0.3s; }
+.bingo-confetti i:nth-child(3)  { left: 18%; animation-delay: 0.1s; }
+.bingo-confetti i:nth-child(4)  { left: 25%; animation-delay: 0.45s; }
+.bingo-confetti i:nth-child(5)  { left: 31%; animation-delay: 0.2s; }
+.bingo-confetti i:nth-child(6)  { left: 38%; animation-delay: 0.05s; }
+.bingo-confetti i:nth-child(7)  { left: 44%; animation-delay: 0.35s; }
+.bingo-confetti i:nth-child(8)  { left: 51%; animation-delay: 0.15s; }
+.bingo-confetti i:nth-child(9)  { left: 57%; animation-delay: 0.5s; }
+.bingo-confetti i:nth-child(10) { left: 63%; animation-delay: 0.25s; }
+.bingo-confetti i:nth-child(11) { left: 69%; animation-delay: 0.1s; }
+.bingo-confetti i:nth-child(12) { left: 75%; animation-delay: 0.4s; }
+.bingo-confetti i:nth-child(13) { left: 81%; animation-delay: 0s; }
+.bingo-confetti i:nth-child(14) { left: 87%; animation-delay: 0.3s; }
+.bingo-confetti i:nth-child(15) { left: 92%; animation-delay: 0.2s; }
+.bingo-confetti i:nth-child(16) { left: 97%; animation-delay: 0.45s; }
+@keyframes bingo-fall {
+  to { transform: translateY(110vh) rotate(720deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bingo-snow i, .bingo-lights i, .bingo-confetti i { animation: none !important; }
+  .bingo-snow i { display: none; }
+  .bingo-stamp, .bingo-text, .bingo-icon { transition: none; }
+}
+
+
+/* The magic: a gold ring opens with the card's edge, and sparkles fly out of the title */
+.bingo-magic { position: fixed; inset: 0; z-index: 400; pointer-events: none; overflow: hidden; visibility: hidden; }
+.bingo-magic.go { visibility: visible; animation: bingo-magic-done 0s 1.8s forwards; }
+@keyframes bingo-magic-done { to { visibility: hidden; } }
+.bingo-magic b {
+  position: absolute; left: var(--bingo-x); top: var(--bingo-y);
+  width: 230vmax; height: 230vmax; border-radius: 50%;
+  border: 3px solid var(--xmas-gold);
+  box-shadow: 0 0 24px 6px color-mix(in srgb, var(--xmas-gold) 85%, transparent), inset 0 0 24px 6px color-mix(in srgb, var(--xmas-gold) 60%, transparent);
+  transform: translate(-50%, -50%) scale(0); opacity: 0;
+}
+.bingo-magic.go b { animation: bingo-ring 0.95s cubic-bezier(0.5,0,0.25,1) 0.15s both; }
+@keyframes bingo-ring {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+.bingo-magic i {
+  position: absolute; left: var(--bingo-x); top: var(--bingo-y);
+  font-style: normal; font-size: 1.4rem; line-height: 1;
+  color: #fff; text-shadow: 0 0 6px var(--xmas-gold), 0 0 12px color-mix(in srgb, var(--xmas-gold) 70%, transparent);
+  opacity: 0;
+}
+.bingo-magic i:nth-child(3n) { color: var(--xmas-gold); font-size: 1.1rem; }
+.bingo-magic i:nth-child(4n) { font-size: 1.8rem; }
+.bingo-magic.go i { animation: bingo-spark calc(var(--t) * 1.5) cubic-bezier(0.1,0.7,0.3,1) both; }
+@keyframes bingo-spark {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--a)) translateY(0) scale(0.2); }
+  12% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--a)) translateY(calc(-1.8 * var(--d))) scale(1.1) rotate(200deg); }
+}
+
+/* Inside: the fairy lights switch on one by one, then twinkle, and the title shimmers */
+.bingo.open .bingo-lights i {
+  animation: bingo-light-on 0.3s calc(0.6s + var(--n) * 0.09s) both,
+             bingo-twinkle 1.6s calc(1.3s + var(--n) * 0.2s) ease-in-out infinite;
+}
+@keyframes bingo-light-on {
+  0% { opacity: 0.1; transform: scale(0.5); }
+  60% { opacity: 1; transform: scale(1.25); }
+}
+.bingo.open .bingo-title { animation: bingo-shine 1.4s ease-out 0.4s both; }
+@keyframes bingo-shine {
+  0% { opacity: 0; transform: translateY(8px) scale(0.88); }
+  55% { opacity: 1; transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+.fullscreen-page.bingo,
+.fullscreen-page.bingo.open { transform: none; will-change: clip-path; }
+.fullscreen-page.bingo {
+  visibility: hidden;
+  clip-path: circle(0 at var(--bingo-x) var(--bingo-y));
+  transition: clip-path 0.4s cubic-bezier(0.4,0,1,1), visibility 0s linear 0.4s;
+}
+.fullscreen-page.bingo.open {
+  visibility: visible;
+  clip-path: circle(115vmax at var(--bingo-x) var(--bingo-y));
+  transition: clip-path 0.95s cubic-bezier(0.5,0,0.25,1) 0.15s, visibility 0s;
+}
+.bingo.open .bingo-head,
+.bingo.open .bingo-letters,
+.bingo.open .bingo-grid,
+.bingo.open .bingo-rules,
+.bingo.open .bingo-new { animation: bingo-rise 0.5s cubic-bezier(0.2,0.8,0.2,1) both; }
+.bingo.open .bingo-head { animation-delay: 0.3s; }
+.bingo.open .bingo-letters { animation-delay: 0.42s; }
+.bingo.open .bingo-grid { animation-delay: 0.52s; }
+.bingo.open .bingo-rules,
+.bingo.open .bingo-new { animation-delay: 0.65s; }
+@keyframes bingo-rise { from { opacity: 0; transform: translateY(18px) scale(0.97); } }
+@media (prefers-reduced-motion: reduce) {
+  .fullscreen-page.bingo, .fullscreen-page.bingo.open { transition: visibility 0s; clip-path: none; }
+  .bingo.open .bingo-head, .bingo.open .bingo-letters, .bingo.open .bingo-grid,
+  .bingo.open .bingo-rules, .bingo.open .bingo-new, .bingo.open .bingo-title,
+  .bingo.open .bingo-lights i { animation: none !important; }
+  .bingo-magic { display: none; }
+}
+
+/* ── Standalone extras: grid sizes, the header buttons, the settings sheet ── */
+.bingo[data-size="3"] .bingo-square { font-size: 0.82rem; }
+.bingo[data-size="3"] .bingo-icon { font-size: 1.8rem; }
+.bingo[data-size="3"] .bingo-stamp::after { font-size: 3rem; }
+.bingo[data-size="5"] .bingo-square { font-size: 0.56rem; padding: 3px; }
+.bingo[data-size="5"] .bingo-icon { font-size: 1.1rem; }
+.bingo[data-size="5"] .bingo-stamp::after { font-size: 1.7rem; }
+.bingo[data-size="5"] .bingo-letters span { font-size: 1.15rem; }
+.bingo .fullscreen-header .icon-btn { color: var(--xmas-cream); }
+.bingo-head-btns { display: flex; align-items: center; gap: 4px; }
+.bingo-snow[hidden], .bingo-lights[hidden], .bingo-letters[hidden], .bingo-shh[hidden] { display: none; }
+
+.sheet-overlay {
+  position: fixed; inset: 0; z-index: 450;
+  background: rgba(0,0,0,0.55);
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.25s, visibility 0s linear 0.25s;
+}
+.sheet-overlay.open { opacity: 1; visibility: visible; transition: opacity 0.25s; }
+.sheet {
+  position: absolute; left: 50%; bottom: 0;
+  width: 100%; max-width: 480px; max-height: 88dvh;
+  transform: translate(-50%, 100%);
+  transition: transform 0.3s cubic-bezier(0.2,0.8,0.2,1);
+  display: flex; flex-direction: column;
+  background: var(--xmas-cream); color: var(--xmas-ink);
+  border-radius: 18px 18px 0 0;
+  border-top: 6px solid var(--xmas-red);
+  box-shadow: 0 -8px 40px rgba(0,0,0,0.35);
+}
+.sheet-overlay.open .sheet { transform: translate(-50%, 0); }
+.sheet-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px 10px;
+}
+.sheet-head h3 {
+  font-family: 'Mountains of Christmas', var(--font);
+  font-size: 1.8rem; color: var(--xmas-red); line-height: 1;
+}
+.sheet-head .icon-btn { color: var(--xmas-ink); }
+.sheet-body {
+  overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  padding: 0 16px calc(24px + var(--safe-b));
+}
+.sheet-section { margin-top: 18px; }
+.sheet-section:first-child { margin-top: 4px; }
+.sheet-label {
+  display: block; margin-bottom: 6px;
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  opacity: 0.75;
+}
+.sheet-hint { font-size: 0.7rem; opacity: 0.7; margin-top: 6px; line-height: 1.35; }
+.sheet input[type="text"] {
+  width: 100%; padding: 9px 10px;
+  font-family: var(--font); font-size: 0.9rem; color: var(--xmas-ink);
+  background: #fff; border: 2px solid color-mix(in srgb, var(--xmas-ink) 18%, transparent);
+  border-radius: 8px; outline: none;
+}
+.sheet input[type="text"]:focus { border-color: var(--xmas-red); }
+.sheet .field + .field { margin-top: 10px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  padding: 8px 14px; cursor: pointer;
+  font-family: var(--font); font-size: 0.78rem; font-weight: 700;
+  color: var(--xmas-ink); background: #fff;
+  border: 2px solid color-mix(in srgb, var(--xmas-ink) 18%, transparent); border-radius: 999px;
+}
+.chip[aria-pressed="true"] { background: var(--xmas-red); border-color: var(--xmas-red); color: var(--xmas-cream); }
+.chip .swatch {
+  display: inline-block; width: 12px; height: 12px; border-radius: 50%;
+  margin-right: 6px; vertical-align: -1px;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.2);
+}
+
+.toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: 0.85rem; font-weight: 500; }
+.toggle-row input { width: 20px; height: 20px; accent-color: var(--xmas-red); }
+
+.sq-list { display: flex; flex-direction: column; gap: 6px; }
+.sq-row { display: flex; gap: 6px; align-items: center; }
+.sq-row input.sq-icon { width: 52px; flex: none; text-align: center; font-size: 1.1rem; padding: 7px 4px; }
+.sq-row input.sq-text { flex: 1; min-width: 0; }
+.sq-row .icon-btn { color: var(--xmas-ink); opacity: 0.6; flex: none; }
+.sq-row .icon-btn:hover { opacity: 1; color: var(--xmas-red); }
+.sq-count { font-size: 0.72rem; font-weight: 700; margin-top: 8px; }
+.sq-count.short { color: var(--xmas-red); }
+
+.sheet-btn {
+  padding: 10px 16px; cursor: pointer;
+  font-family: var(--font); font-weight: 700; font-size: 0.75rem; letter-spacing: 0.12em;
+  color: var(--xmas-ink); background: transparent;
+  border: 2px solid var(--xmas-ink); border-radius: 999px;
+}
+.sheet-btn.primary { color: var(--xmas-cream); background: var(--xmas-red); border-color: var(--xmas-red); }
+.sheet-btn.danger.armed { color: var(--xmas-cream); background: var(--xmas-red); border-color: var(--xmas-red); }
+.sheet-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.sheet-btn:disabled { opacity: 0.4; cursor: default; }

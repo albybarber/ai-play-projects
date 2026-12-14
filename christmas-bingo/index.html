@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f3d2a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Bingo">
+  <title>Christmas Bingo</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Space+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Its way in: sparkles and a gold ring as the card opens -->
+  <div class="bingo-magic" id="bingo-magic" aria-hidden="true"><b></b><i style="--a:0deg;--d:150px;--t:0.75s">❄</i><i style="--a:20deg;--d:110px;--t:0.83s">✨</i><i style="--a:40deg;--d:190px;--t:0.91s">⭐</i><i style="--a:60deg;--d:130px;--t:0.99s">❄</i><i style="--a:80deg;--d:170px;--t:0.75s">✦</i><i style="--a:100deg;--d:95px;--t:0.83s">✨</i><i style="--a:120deg;--d:160px;--t:0.91s">❄</i><i style="--a:140deg;--d:120px;--t:0.99s">⭐</i><i style="--a:160deg;--d:200px;--t:0.75s">✦</i><i style="--a:180deg;--d:140px;--t:0.83s">❄</i><i style="--a:200deg;--d:105px;--t:0.91s">✨</i><i style="--a:220deg;--d:175px;--t:0.99s">⭐</i><i style="--a:240deg;--d:125px;--t:0.75s">❄</i><i style="--a:260deg;--d:185px;--t:0.83s">✦</i><i style="--a:280deg;--d:115px;--t:0.91s">✨</i><i style="--a:300deg;--d:155px;--t:0.99s">❄</i><i style="--a:320deg;--d:135px;--t:0.75s">⭐</i><i style="--a:340deg;--d:165px;--t:0.83s">✨</i></div>
+  <div id="bingo" class="fullscreen-page bingo" data-size="4">
+    <div class="bingo-snow" aria-hidden="true">
+      <i class="f far" style="--x:58%;--s:2.1px;--d:27s;--w:-18.8s;--sw:15px;--o:0.45"></i>
+      <i class="g" style="--x:38%;--s:16.9px;--d:23s;--w:-2.7s;--sw:36px;--o:0.85">&#10052;</i>
+      <i class="f near" style="--x:7%;--s:6.2px;--d:15s;--w:-14.1s;--sw:35px;--o:0.95"></i>
+      <i class="g" style="--x:92%;--s:18.3px;--d:20s;--w:-11.0s;--sw:23px;--o:0.85">&#10052;</i>
+      <i class="f" style="--x:8%;--s:4.1px;--d:20s;--w:-19.0s;--sw:26px;--o:0.75"></i>
+      <i class="f far" style="--x:6%;--s:2.8px;--d:28s;--w:-7.9s;--sw:8px;--o:0.45"></i>
+      <i class="f" style="--x:7%;--s:4.9px;--d:17s;--w:-5.6s;--sw:18px;--o:0.75"></i>
+      <i class="f" style="--x:11%;--s:4.7px;--d:18s;--w:-10.4s;--sw:16px;--o:0.75"></i>
+      <i class="f" style="--x:74%;--s:4.1px;--d:17s;--w:-13.4s;--sw:26px;--o:0.75"></i>
+      <i class="f" style="--x:36%;--s:3.9px;--d:17s;--w:-1.6s;--sw:24px;--o:0.75"></i>
+      <i class="f near" style="--x:96%;--s:6.2px;--d:14s;--w:-12.5s;--sw:41px;--o:0.95"></i>
+      <i class="f" style="--x:48%;--s:4.0px;--d:16s;--w:-8.2s;--sw:20px;--o:0.75"></i>
+      <i class="f far" style="--x:78%;--s:2.6px;--d:28s;--w:-23.2s;--sw:9px;--o:0.45"></i>
+      <i class="f" style="--x:60%;--s:3.8px;--d:19s;--w:-0.3s;--sw:26px;--o:0.75"></i>
+      <i class="f far" style="--x:91%;--s:2.8px;--d:27s;--w:-5.8s;--sw:15px;--o:0.45"></i>
+      <i class="f far" style="--x:61%;--s:2.4px;--d:26s;--w:-1.7s;--sw:9px;--o:0.45"></i>
+      <i class="f far" style="--x:53%;--s:2.5px;--d:29s;--w:-8.8s;--sw:12px;--o:0.45"></i>
+      <i class="g" style="--x:10%;--s:17.6px;--d:22s;--w:-13.5s;--sw:35px;--o:0.85">&#10052;</i>
+      <i class="f near" style="--x:69%;--s:7.5px;--d:11s;--w:-8.3s;--sw:27px;--o:0.95"></i>
+      <i class="f" style="--x:27%;--s:4.2px;--d:21s;--w:-10.9s;--sw:16px;--o:0.75"></i>
+      <i class="f far" style="--x:7%;--s:2.6px;--d:28s;--w:-14.3s;--sw:9px;--o:0.45"></i>
+      <i class="f far" style="--x:4%;--s:2.2px;--d:31s;--w:-25.3s;--sw:10px;--o:0.45"></i>
+      <i class="f near" style="--x:86%;--s:7.3px;--d:12s;--w:-8.2s;--sw:42px;--o:0.95"></i>
+      <i class="f near" style="--x:88%;--s:8.0px;--d:12s;--w:-11.1s;--sw:27px;--o:0.95"></i>
+      <i class="f far" style="--x:80%;--s:2.6px;--d:27s;--w:-12.5s;--sw:12px;--o:0.45"></i>
+      <i class="f far" style="--x:4%;--s:3.0px;--d:29s;--w:-7.4s;--sw:10px;--o:0.45"></i>
+      <i class="f" style="--x:26%;--s:4.6px;--d:21s;--w:-14.4s;--sw:20px;--o:0.75"></i>
+      <i class="f far" style="--x:93%;--s:2.4px;--d:25s;--w:-4.2s;--sw:13px;--o:0.45"></i>
+      <i class="g" style="--x:18%;--s:20.3px;--d:20s;--w:-2.6s;--sw:23px;--o:0.85">&#10052;</i>
+      <i class="f far" style="--x:57%;--s:2.4px;--d:25s;--w:-4.7s;--sw:9px;--o:0.45"></i>
+      <i class="g" style="--x:39%;--s:19.0px;--d:19s;--w:-5.2s;--sw:35px;--o:0.85">&#10052;</i>
+      <i class="f" style="--x:21%;--s:4.3px;--d:20s;--w:-17.4s;--sw:28px;--o:0.75"></i>
+      <i class="f far" style="--x:67%;--s:2.4px;--d:28s;--w:-9.8s;--sw:16px;--o:0.45"></i>
+      <i class="f" style="--x:16%;--s:4.8px;--d:19s;--w:-5.2s;--sw:29px;--o:0.75"></i>
+      <i class="f far" style="--x:55%;--s:2.4px;--d:27s;--w:-13.5s;--sw:12px;--o:0.45"></i>
+      <i class="f" style="--x:28%;--s:4.7px;--d:19s;--w:-5.3s;--sw:20px;--o:0.75"></i>
+      <i class="f" style="--x:89%;--s:4.7px;--d:18s;--w:-6.4s;--sw:17px;--o:0.75"></i>
+      <i class="f far" style="--x:46%;--s:2.1px;--d:27s;--w:-26.1s;--sw:13px;--o:0.45"></i>
+      <i class="f far" style="--x:67%;--s:2.9px;--d:25s;--w:-18.7s;--sw:10px;--o:0.45"></i>
+      <i class="f" style="--x:73%;--s:5.0px;--d:18s;--w:-6.1s;--sw:23px;--o:0.75"></i>
+      <i class="f near" style="--x:9%;--s:6.3px;--d:11s;--w:-6.5s;--sw:35px;--o:0.95"></i>
+    </div>
+    <div class="fullscreen-header">
+      <button class="icon-btn" id="open-settings" aria-label="Customise your card">
+        <span class="material-symbols-outlined">tune</span>
+      </button>
+      <span class="bingo-count" id="bingo-count" aria-live="polite"></span>
+    </div>
+    <div class="fullscreen-main">
+      <div class="bingo-head">
+        <div class="bingo-lights" id="bingo-lights" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i></div>
+        <h2 class="bingo-title" id="bingo-title">Christmas Bingo</h2>
+        <p class="bingo-sub" id="bingo-sub">&#10052; The Father-in-Law Edition &#10052;</p>
+      </div>
+      <div class="bingo-letters" id="bingo-letters" aria-hidden="true"></div>
+      <p class="bingo-note" id="bingo-note" hidden></p>
+      <div class="bingo-grid" id="bingo-grid"></div>
+      <p class="bingo-tally" id="bingo-tally" role="status" hidden></p>
+      <p class="bingo-rules" id="bingo-rules"></p>
+      <button class="bingo-new" id="bingo-new">NEW CARD</button>
+      <p class="bingo-shh" id="bingo-shh"></p>
+    </div>
+    <div class="bingo-burst" id="bingo-burst" aria-hidden="true">
+      <div class="bingo-confetti"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <span id="bingo-burst-text">BINGO!</span>
+    </div>
+  </div>
+
+  <!-- Customise: everything here is kept in this browser (localStorage) -->
+  <div class="sheet-overlay" id="settings" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 id="settings-title">Make it yours</h3>
+        <button class="icon-btn" id="close-settings" aria-label="Done">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="sheet-body">
+
+        <div class="sheet-section">
+          <div class="field">
+            <label class="sheet-label" for="set-title">Title</label>
+            <input type="text" id="set-title" maxlength="40">
+          </div>
+          <div class="field">
+            <label class="sheet-label" for="set-sub">Subtitle</label>
+            <input type="text" id="set-sub" maxlength="60">
+          </div>
+          <div class="field">
+            <label class="sheet-label" for="set-shh">Bottom line</label>
+            <input type="text" id="set-shh" maxlength="80">
+          </div>
+        </div>
+
+        <div class="sheet-section">
+          <span class="sheet-label">Card size</span>
+          <div class="chips" id="set-size"></div>
+        </div>
+
+        <div class="sheet-section">
+          <span class="sheet-label">Squares</span>
+          <div class="sq-list" id="set-squares"></div>
+          <p class="sq-count" id="set-sq-count"></p>
+          <div class="sheet-btns">
+            <button class="sheet-btn" id="add-square">+ ADD SQUARE</button>
+          </div>
+          <p class="sheet-hint">Each square is an emoji and a few words. If you have more squares than the card needs, every new card picks a random set.</p>
+        </div>
+
+        <div class="sheet-section">
+          <label class="sheet-label" for="set-letters">Header row</label>
+          <input type="text" id="set-letters" maxlength="40">
+          <p class="sheet-hint">The emoji above each column. Leave it empty to hide the row.</p>
+        </div>
+
+        <div class="sheet-section">
+          <span class="sheet-label">Colours</span>
+          <div class="chips" id="set-theme"></div>
+        </div>
+
+        <div class="sheet-section">
+          <span class="sheet-label">Effects</span>
+          <label class="toggle-row">Falling snow <input type="checkbox" id="set-snow"></label>
+          <label class="toggle-row">Fairy lights <input type="checkbox" id="set-lights"></label>
+          <label class="toggle-row">Buzz on a bingo <input type="checkbox" id="set-buzz"></label>
+        </div>
+
+        <div class="sheet-section">
+          <span class="sheet-label">Share</span>
+          <div class="sheet-btns">
+            <button class="sheet-btn primary" id="share-card">SHARE MY CARD</button>
+          </div>
+          <p class="sheet-hint">Makes a link with your title, squares and colours, so friends can play the same card on their own phones. Stamps aren't shared: everyone marks their own.</p>
+        </div>
+
+        <div class="sheet-section">
+          <span class="sheet-label">Start over</span>
+          <div class="sheet-btns">
+            <button class="sheet-btn danger" id="reset-all">RESET TO THE ORIGINAL</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <template id="tpl-bingo-square">
+    <button type="button" class="bingo-square">
+      <span class="bingo-icon" aria-hidden="true" data-field="icon"></span>
+      <span class="bingo-text" data-field="text"></span>
+      <span class="bingo-stamp" aria-hidden="true"></span>
+    </button>
+  </template>
+  <template id="tpl-sq-row">
+    <div class="sq-row">
+      <input type="text" class="sq-icon" maxlength="8" aria-label="Emoji" data-field="icon">
+      <input type="text" class="sq-text" maxlength="60" aria-label="What happens" data-field="text">
+      <button class="icon-btn" aria-label="Remove this square" data-field="del">
+        <span class="material-symbols-outlined">delete</span>
+      </button>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
